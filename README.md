@@ -7,8 +7,9 @@ Dense and sparse linear-algebra kernels in C, optimized from single-core baselin
 | [`gemm/`](gemm/) | FP32 matrix multiply: cache tiling → OpenMP → AVX2/FMA micro-kernel → MPI SUMMA | **529.9 GFLOP/s** on one 16-core node at N=2048 (naive baseline: 0.321). **1.80 TFLOP/s** on 16 ranks at N=6144 |
 | [`spmv-mpi/`](spmv-mpi/) | Distributed sparse matrix-vector multiply: `MPI_Allgatherv` vs. a sparse point-to-point exchange of only the needed `x` entries | Up to **3.15× faster** than Allgather at 16 ranks; communication volume cut 3.4×–349× depending on the matrix |
 | [`spmv-node/`](spmv-node/) | Node-level SpMV: OpenMP over CSR and ELL with row- and nonzero-balanced partitioning, plus AVX2 gather/FMA kernels | Shows when partitioning, padding and the memory system (not lane count) bound performance |
+| [`spmv-spark/`](spmv-spark/) | SpMV in Apache Spark (PySpark RDDs): shuffle `join` on the column key vs. a broadcast of `x`, partition and core sweeps, and a cost ladder against native code | Broadcast removes the 75–189 MiB join shuffle and is **1.7–5.4× faster** than join at 16 cores; Spark stays 503–22,383× slower than 16-thread OpenMP on the same node |
 
-Each project has a full report with methods, plots and limitations: [GEMM](gemm/report/report.md), [distributed SpMV](spmv-mpi/report/report.md) and [node-level SpMV](spmv-node/report/report.md).
+Each project has a full report with methods, plots and limitations: [GEMM](gemm/report/report.md), [distributed SpMV](spmv-mpi/report/report.md), [node-level SpMV](spmv-node/report/report.md) and [Spark SpMV](spmv-spark/report/report.md).
 
 ## GEMM highlights
 
@@ -33,9 +34,10 @@ The course provided the harnesses: matrix I/O, partitioning, timing, correctness
 - `gemm/src/gemm_tiled.c`, `gemm_omp.c`, `gemm_simd.c`, `gemm_mpi.c`
 - `spmv-mpi/src/spmv_mpi_allgather.c`, `spmv_mpi_sparse.c`
 - `spmv-node/src/spmv_omp_csr.c`, `spmv_omp_ell.c`, `spmv_simd_csr.c`, `spmv_simd_ell.c`
+- `spmv-spark/spmv-spark.py` (the three SpMV functions; the rest of the harness is provided)
 
 I also wrote the cluster job scripts, the analysis and plotting code, and the reports.
 
 ## Building
 
-Each directory builds with `make` (needs gcc with OpenMP, and Open MPI for the MPI targets). The SpMV projects read SuiteSparse matrices, which aren't included; download them into `matrices/` as described in each project's README.
+Each C directory builds with `make` (needs gcc with OpenMP, and Open MPI for the MPI targets); `spmv-spark/` needs Python 3.11, Java and PySpark 3.5 (see its README). The SpMV projects read SuiteSparse matrices, which aren't included; download them into `matrices/` as described in each project's README.

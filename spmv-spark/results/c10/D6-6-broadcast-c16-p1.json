@@ -1,0 +1,31 @@
+{
+  "matrix": "matrices/D6-6.mtx",
+  "rows": 120576,
+  "cols": 23740,
+  "nnz": 146880,
+  "scheme": "broadcast",
+  "partitions": 1,
+  "a_partitions": 1,
+  "master": "local[16]",
+  "iters": 5,
+  "warmup": 1,
+  "load_ms": 106.84612602926791,
+  "sequential_ms": 9.000145830214024,
+  "spark_start_ms": 811.7704319301993,
+  "setup_ms": 1109.5269329380244,
+  "mean_ms": 263.57995104044676,
+  "median_ms": 272.4987040273845,
+  "min_ms": 235.2728210389614,
+  "check": "PASS",
+  "rel_l2": 0.0,
+  "app_id": "local-1794019665461",
+  "spark_version": "3.5.0",
+  "python_version": "3.11.13",
+  "iteration_ms": [
+    288.3756309747696,
+    235.2728210389614,
+    275.77539905905724,
+    272.4987040273845,
+    245.97720010206103
+  ]
+}

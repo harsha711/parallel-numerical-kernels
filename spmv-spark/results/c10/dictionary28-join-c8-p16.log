@@ -1,0 +1,88 @@
+26/11/06 22:27:48 INFO SparkContext: Running Spark version 3.5.0
+26/11/06 22:27:48 INFO SparkContext: OS info Linux, 5.19.9-1.el8.x86_64, amd64
+26/11/06 22:27:48 INFO SparkContext: Java version 1.8.0_502
+26/11/06 22:27:48 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/06 22:27:49 INFO ResourceUtils: ==============================================================
+26/11/06 22:27:49 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/06 22:27:49 INFO ResourceUtils: ==============================================================
+26/11/06 22:27:49 INFO SparkContext: Submitted application: HW4-SpMV-join
+26/11/06 22:27:49 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/06 22:27:49 INFO ResourceProfile: Limiting resource is cpu
+26/11/06 22:27:49 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/06 22:27:49 INFO SecurityManager: Changing view acls to: hpuvvad
+26/11/06 22:27:49 INFO SecurityManager: Changing modify acls to: hpuvvad
+26/11/06 22:27:49 INFO SecurityManager: Changing view acls groups to: 
+26/11/06 22:27:49 INFO SecurityManager: Changing modify acls groups to: 
+26/11/06 22:27:49 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hpuvvad; groups with view permissions: EMPTY; users with modify permissions: hpuvvad; groups with modify permissions: EMPTY
+26/11/06 22:27:49 INFO Utils: Successfully started service 'sparkDriver' on port 44411.
+26/11/06 22:27:49 INFO SparkEnv: Registering MapOutputTracker
+26/11/06 22:27:49 INFO SparkEnv: Registering BlockManagerMaster
+26/11/06 22:27:49 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/06 22:27:49 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/06 22:27:49 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/06 22:27:49 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-f35e0c67-1ab7-4fbc-96e0-5f214bef9c47
+26/11/06 22:27:49 INFO MemoryStore: MemoryStore started with capacity 8.4 GiB
+26/11/06 22:27:49 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/06 22:27:49 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/06 22:27:49 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/06 22:27:49 INFO Executor: Starting executor ID driver on host c10.localdomain
+26/11/06 22:27:49 INFO Executor: OS info Linux, 5.19.9-1.el8.x86_64, amd64
+26/11/06 22:27:49 INFO Executor: Java version 1.8.0_502
+26/11/06 22:27:49 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/11/06 22:27:49 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@35a4e2e5 for default.
+26/11/06 22:27:49 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33019.
+26/11/06 22:27:49 INFO NettyBlockTransferService: Server created on c10.localdomain:33019
+26/11/06 22:27:49 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/06 22:27:49 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, c10.localdomain, 33019, None)
+26/11/06 22:27:49 INFO BlockManagerMasterEndpoint: Registering block manager c10.localdomain:33019 with 8.4 GiB RAM, BlockManagerId(driver, c10.localdomain, 33019, None)
+26/11/06 22:27:49 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, c10.localdomain, 33019, None)
+26/11/06 22:27:49 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, c10.localdomain, 33019, None)
+26/11/06 22:27:49 INFO SingleEventLogFileWriter: Logging events to file:/home/hpuvvad/hw4/SpMV/results/c10/event-logs/local-1794022069377.inprogress
+LINEAGE (join):
+(16) PythonRDD[15] at RDD at PythonRDD.scala:53 []
+ |   MapPartitionsRDD[14] at mapPartitions at PythonRDD.scala:160 []
+ |   ShuffledRDD[13] at partitionBy at NativeMethodAccessorImpl.java:0 []
+ +-(16) PairwiseRDD[12] at reduceByKey at /home/hpuvvad/hw4/SpMV/spmv-spark.py:39 []
+    |   PythonRDD[11] at reduceByKey at /home/hpuvvad/hw4/SpMV/spmv-spark.py:39 []
+    |   MapPartitionsRDD[10] at mapPartitions at PythonRDD.scala:160 []
+    |   ShuffledRDD[9] at partitionBy at NativeMethodAccessorImpl.java:0 []
+    +-(32) PairwiseRDD[8] at join at /home/hpuvvad/hw4/SpMV/spmv-spark.py:37 []
+       |   PythonRDD[7] at join at /home/hpuvvad/hw4/SpMV/spmv-spark.py:37 []
+       |   UnionRDD[6] at union at NativeMethodAccessorImpl.java:0 []
+       |   PythonRDD[4] at RDD at PythonRDD.scala:53 []
+       |   ParallelCollectionRDD[0] at readRDDFromFile at PythonRDD.scala:289 []
+       |       CachedPartitions: 16; MemorySize: 2.5 MiB; DiskSize: 0.0 B
+       |   PythonRDD[5] at RDD at PythonRDD.scala:53 []
+       |   ParallelCollectionRDD[2] at readRDDFromFile at PythonRDD.scala:289 []
+       |       CachedPartitions: 16; MemorySize: 648.2 KiB; DiskSize: 0.0 B
+{
+  "matrix": "matrices/dictionary28.mtx",
+  "rows": 52652,
+  "cols": 52652,
+  "nnz": 178076,
+  "scheme": "join",
+  "partitions": 16,
+  "a_partitions": 16,
+  "master": "local[8]",
+  "iters": 5,
+  "warmup": 1,
+  "load_ms": 75.41703013703227,
+  "sequential_ms": 7.826315006241202,
+  "spark_start_ms": 770.7504678983241,
+  "setup_ms": 1310.2869840804487,
+  "mean_ms": 748.6154367215931,
+  "median_ms": 762.0372648816556,
+  "min_ms": 723.7363050226122,
+  "check": "PASS",
+  "rel_l2": 1.3541298310913687e-16,
+  "app_id": "local-1794022069377",
+  "spark_version": "3.5.0",
+  "python_version": "3.11.13",
+  "iteration_ms": [
+    762.0372648816556,
+    728.4593838267028,
+    723.7363050226122,
+    765.2750220149755,
+    763.5692078620195
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "matrix": "matrices/Ga3As3H12.mtx",
+  "rows": 61349,
+  "cols": 61349,
+  "nnz": 5970947,
+  "scheme": "broadcast",
+  "partitions": 32,
+  "a_partitions": 32,
+  "master": "local[16]",
+  "iters": 5,
+  "warmup": 1,
+  "load_ms": 3866.5708580520004,
+  "sequential_ms": 640.5384428799152,
+  "spark_start_ms": 972.4706020206213,
+  "setup_ms": 2370.61830307357,
+  "mean_ms": 578.2564325723797,
+  "median_ms": 572.8203640319407,
+  "min_ms": 534.6687859855592,
+  "check": "PASS",
+  "rel_l2": 3.530997950500734e-17,
+  "app_id": "local-1794020175807",
+  "spark_version": "3.5.0",
+  "python_version": "3.11.13",
+  "iteration_ms": [
+    602.270734962076,
+    571.994666941464,
+    572.8203640319407,
+    534.6687859855592,
+    609.5276109408587
+  ]
+}

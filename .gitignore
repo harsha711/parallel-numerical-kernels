@@ -21,3 +21,6 @@ spmv-node/spmv_simd_ell
 
 # Downloaded SuiteSparse matrices
 matrices/
+
+# Spark event logs (~226 MB; summarized in spmv-spark/results/*/shuffle.csv)
+spmv-spark/results/*/event-logs/

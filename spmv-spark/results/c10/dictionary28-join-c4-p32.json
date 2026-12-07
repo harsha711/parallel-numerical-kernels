@@ -1,0 +1,31 @@
+{
+  "matrix": "matrices/dictionary28.mtx",
+  "rows": 52652,
+  "cols": 52652,
+  "nnz": 178076,
+  "scheme": "join",
+  "partitions": 32,
+  "a_partitions": 32,
+  "master": "local[4]",
+  "iters": 5,
+  "warmup": 1,
+  "load_ms": 73.60790180973709,
+  "sequential_ms": 7.892535999417305,
+  "spark_start_ms": 791.1307089962065,
+  "setup_ms": 1777.0117591135204,
+  "mean_ms": 2105.5047542322427,
+  "median_ms": 2094.061976997182,
+  "min_ms": 2042.2093200031668,
+  "check": "PASS",
+  "rel_l2": 1.3901064266818625e-16,
+  "app_id": "local-1794017024909",
+  "spark_version": "3.5.0",
+  "python_version": "3.11.13",
+  "iteration_ms": [
+    2166.0680971108377,
+    2042.2093200031668,
+    2068.960749078542,
+    2094.061976997182,
+    2156.2236279714853
+  ]
+}

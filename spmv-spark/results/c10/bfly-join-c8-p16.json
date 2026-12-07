@@ -1,0 +1,31 @@
+{
+  "matrix": "matrices/bfly.mtx",
+  "rows": 49152,
+  "cols": 49152,
+  "nnz": 196608,
+  "scheme": "join",
+  "partitions": 16,
+  "a_partitions": 16,
+  "master": "local[8]",
+  "iters": 5,
+  "warmup": 1,
+  "load_ms": 78.12158414162695,
+  "sequential_ms": 7.407432189211249,
+  "spark_start_ms": 797.2791290376335,
+  "setup_ms": 1248.1145020574331,
+  "mean_ms": 742.1115237753838,
+  "median_ms": 732.0600829552859,
+  "min_ms": 713.8325690757483,
+  "check": "PASS",
+  "rel_l2": 9.538912517916528e-17,
+  "app_id": "local-1794022126923",
+  "spark_version": "3.5.0",
+  "python_version": "3.11.13",
+  "iteration_ms": [
+    738.2806309033185,
+    795.9227319806814,
+    732.0600829552859,
+    730.461603961885,
+    713.8325690757483
+  ]
+}

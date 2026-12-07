@@ -1,0 +1,31 @@
+{
+  "matrix": "matrices/pkustk14.mtx",
+  "rows": 151926,
+  "cols": 151926,
+  "nnz": 14836504,
+  "scheme": "join",
+  "partitions": 4,
+  "a_partitions": 4,
+  "master": "local[4]",
+  "iters": 5,
+  "warmup": 1,
+  "load_ms": 6744.209950091317,
+  "sequential_ms": 1059.2908628750592,
+  "spark_start_ms": 802.1046260837466,
+  "setup_ms": 3702.8873979579657,
+  "mean_ms": 14366.616008011624,
+  "median_ms": 14371.032068040222,
+  "min_ms": 14326.87834999524,
+  "check": "PASS",
+  "rel_l2": 4.214030874032221e-16,
+  "app_id": "local-1794018093517",
+  "spark_version": "3.5.0",
+  "python_version": "3.11.13",
+  "iteration_ms": [
+    14415.785406017676,
+    14378.215803066269,
+    14371.032068040222,
+    14326.87834999524,
+    14341.168412938714
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "matrix": "matrices/roadNet-CA.mtx",
+  "rows": 1971281,
+  "cols": 1971281,
+  "nnz": 5533214,
+  "scheme": "broadcast",
+  "partitions": 16,
+  "a_partitions": 16,
+  "master": "local[1]",
+  "iters": 5,
+  "warmup": 1,
+  "load_ms": 2379.3426379561424,
+  "sequential_ms": 361.0113610047847,
+  "spark_start_ms": 802.9197291471064,
+  "setup_ms": 2708.9246509131044,
+  "mean_ms": 5908.705246448517,
+  "median_ms": 5900.687725981697,
+  "min_ms": 5872.104569105431,
+  "check": "PASS",
+  "rel_l2": 0.0,
+  "app_id": "local-1794023489767",
+  "spark_version": "3.5.0",
+  "python_version": "3.11.13",
+  "iteration_ms": [
+    5872.104569105431,
+    5878.604022087529,
+    5943.894290132448,
+    5900.687725981697,
+    5948.235624935478
+  ]
+}

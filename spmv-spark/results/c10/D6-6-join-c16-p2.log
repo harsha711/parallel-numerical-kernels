@@ -1,0 +1,95 @@
+26/11/06 21:47:05 INFO SparkContext: Running Spark version 3.5.0
+26/11/06 21:47:05 INFO SparkContext: OS info Linux, 5.19.9-1.el8.x86_64, amd64
+26/11/06 21:47:05 INFO SparkContext: Java version 1.8.0_502
+26/11/06 21:47:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/06 21:47:05 INFO ResourceUtils: ==============================================================
+26/11/06 21:47:05 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/06 21:47:05 INFO ResourceUtils: ==============================================================
+26/11/06 21:47:05 INFO SparkContext: Submitted application: HW4-SpMV-join
+26/11/06 21:47:05 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/06 21:47:05 INFO ResourceProfile: Limiting resource is cpu
+26/11/06 21:47:05 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/06 21:47:05 INFO SecurityManager: Changing view acls to: hpuvvad
+26/11/06 21:47:05 INFO SecurityManager: Changing modify acls to: hpuvvad
+26/11/06 21:47:05 INFO SecurityManager: Changing view acls groups to: 
+26/11/06 21:47:05 INFO SecurityManager: Changing modify acls groups to: 
+26/11/06 21:47:05 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hpuvvad; groups with view permissions: EMPTY; users with modify permissions: hpuvvad; groups with modify permissions: EMPTY
+26/11/06 21:47:05 INFO Utils: Successfully started service 'sparkDriver' on port 43847.
+26/11/06 21:47:05 INFO SparkEnv: Registering MapOutputTracker
+26/11/06 21:47:05 INFO SparkEnv: Registering BlockManagerMaster
+26/11/06 21:47:05 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/06 21:47:05 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/06 21:47:05 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/06 21:47:05 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-e8fa6b31-c991-4537-87d9-9a54ed3cf257
+26/11/06 21:47:05 INFO MemoryStore: MemoryStore started with capacity 8.4 GiB
+26/11/06 21:47:05 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/06 21:47:05 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/06 21:47:05 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/06 21:47:05 INFO Executor: Starting executor ID driver on host c10.localdomain
+26/11/06 21:47:05 INFO Executor: OS info Linux, 5.19.9-1.el8.x86_64, amd64
+26/11/06 21:47:05 INFO Executor: Java version 1.8.0_502
+26/11/06 21:47:05 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/11/06 21:47:05 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@5561f00d for default.
+26/11/06 21:47:05 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 40811.
+26/11/06 21:47:05 INFO NettyBlockTransferService: Server created on c10.localdomain:40811
+26/11/06 21:47:05 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/06 21:47:05 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, c10.localdomain, 40811, None)
+26/11/06 21:47:05 INFO BlockManagerMasterEndpoint: Registering block manager c10.localdomain:40811 with 8.4 GiB RAM, BlockManagerId(driver, c10.localdomain, 40811, None)
+26/11/06 21:47:05 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, c10.localdomain, 40811, None)
+26/11/06 21:47:05 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, c10.localdomain, 40811, None)
+26/11/06 21:47:05 INFO SingleEventLogFileWriter: Logging events to file:/home/hpuvvad/hw4/SpMV/results/c10/event-logs/local-1794019625579.inprogress
+26/11/06 21:47:06 WARN TaskSetManager: Stage 0 contains a task of very large size (1232 KiB). The maximum recommended task size is 1000 KiB.
+LINEAGE (join):
+(2) PythonRDD[15] at RDD at PythonRDD.scala:53 []
+ |  MapPartitionsRDD[14] at mapPartitions at PythonRDD.scala:160 []
+ |  ShuffledRDD[13] at partitionBy at NativeMethodAccessorImpl.java:0 []
+ +-(2) PairwiseRDD[12] at reduceByKey at /home/hpuvvad/hw4/SpMV/spmv-spark.py:39 []
+    |  PythonRDD[11] at reduceByKey at /home/hpuvvad/hw4/SpMV/spmv-spark.py:39 []
+    |  MapPartitionsRDD[10] at mapPartitions at PythonRDD.scala:160 []
+    |  ShuffledRDD[9] at partitionBy at NativeMethodAccessorImpl.java:0 []
+    +-(4) PairwiseRDD[8] at join at /home/hpuvvad/hw4/SpMV/spmv-spark.py:37 []
+       |  PythonRDD[7] at join at /home/hpuvvad/hw4/SpMV/spmv-spark.py:37 []
+       |  UnionRDD[6] at union at NativeMethodAccessorImpl.java:0 []
+       |  PythonRDD[4] at RDD at PythonRDD.scala:53 []
+       |  ParallelCollectionRDD[0] at readRDDFromFile at PythonRDD.scala:289 []
+       |      CachedPartitions: 2; MemorySize: 2.1 MiB; DiskSize: 0.0 B
+       |  PythonRDD[5] at RDD at PythonRDD.scala:53 []
+       |  ParallelCollectionRDD[2] at readRDDFromFile at PythonRDD.scala:289 []
+       |      CachedPartitions: 2; MemorySize: 291.8 KiB; DiskSize: 0.0 B
+26/11/06 21:47:07 WARN TaskSetManager: Stage 2 contains a task of very large size (1233 KiB). The maximum recommended task size is 1000 KiB.
+26/11/06 21:47:07 WARN TaskSetManager: Stage 5 contains a task of very large size (1233 KiB). The maximum recommended task size is 1000 KiB.
+26/11/06 21:47:07 WARN TaskSetManager: Stage 8 contains a task of very large size (1233 KiB). The maximum recommended task size is 1000 KiB.
+26/11/06 21:47:08 WARN TaskSetManager: Stage 11 contains a task of very large size (1233 KiB). The maximum recommended task size is 1000 KiB.
+26/11/06 21:47:08 WARN TaskSetManager: Stage 14 contains a task of very large size (1233 KiB). The maximum recommended task size is 1000 KiB.
+26/11/06 21:47:09 WARN TaskSetManager: Stage 17 contains a task of very large size (1233 KiB). The maximum recommended task size is 1000 KiB.
+{
+  "matrix": "matrices/D6-6.mtx",
+  "rows": 120576,
+  "cols": 23740,
+  "nnz": 146880,
+  "scheme": "join",
+  "partitions": 2,
+  "a_partitions": 2,
+  "master": "local[16]",
+  "iters": 5,
+  "warmup": 1,
+  "load_ms": 106.56942916102707,
+  "sequential_ms": 8.963876869529486,
+  "spark_start_ms": 784.1108108405024,
+  "setup_ms": 1053.5790519788861,
+  "mean_ms": 386.49127637036145,
+  "median_ms": 391.71412703581154,
+  "min_ms": 353.6811729427427,
+  "check": "PASS",
+  "rel_l2": 7.118923533071239e-17,
+  "app_id": "local-1794019625579",
+  "spark_version": "3.5.0",
+  "python_version": "3.11.13",
+  "iteration_ms": [
+    402.28422707878053,
+    381.67581195011735,
+    353.6811729427427,
+    403.1010428443551,
+    391.71412703581154
+  ]
+}
