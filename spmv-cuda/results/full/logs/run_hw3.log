@@ -1,0 +1,276 @@
+results -> results/full
+
+=== 19:34:59 build (GPU_ARCH=sm_89) ===
+
+=== 19:35:18 environment ===
+
+=== 19:35:19 device bandwidth ===
+test,bytes_per_iter,ms,gbytes
+theoretical_peak,0,0,288.0
+read,1073741824,4.0929,262.3
+copy,2147483648,8.6702,247.7
+triad,3221225472,12.4855,258.0
+
+=== 19:35:20 row-length statistics ===
+matrix        rows     cols     nnz       mean    std      cv     min  max   empty_rows  short_rows_pct  warp_ineff  ell_slots  ell_pad_pct
+dictionary28  52652    52652    178076    3.382   4.475    1.323  0    38    13325       99.98           3.122       2000776    91.10
+D6-6          120576   23740    146880    1.218   1.620    1.330  0    6     69816       100.00          2.697       723456     79.70
+bfly          49152    49152    196608    4.000   0.000    0.000  4    4     0           100.00          1.000       196608     0.00
+roadNet-CA    1971281  1971281  5533214   2.807   1.005    0.358  0    12    6075        100.00          1.487       23655372   76.61
+pkustk14      151926   151926   14836504  97.656  46.508   0.476  12   333   0           0.92            1.399       50591358   70.67
+Ga3As3H12     61349    61349    5970947   97.328  224.660  2.308  15   1622  0           27.34           3.384       99508078   94.00
+
+=== 19:35:38 GPU sweep: kernels x matrices x blocks ===
+  scalar dictionary28 block=32 -> 0.011292,226.5417,PASS
+  scalar dictionary28 block=64 -> 0.011927,214.4817,PASS
+  scalar dictionary28 block=128 -> 0.011984,213.4534,PASS
+  scalar dictionary28 block=256 -> 0.012129,210.9041,PASS
+  scalar dictionary28 block=512 -> 0.013353,191.5792,PASS
+  scalar dictionary28 block=1024 -> 0.012192,209.8226,PASS
+  vector dictionary28 block=32 -> 0.057144,44.7661,PASS
+  vector dictionary28 block=64 -> 0.028436,89.9603,PASS
+  vector dictionary28 block=128 -> 0.024988,102.3754,PASS
+  vector dictionary28 block=256 -> 0.025626,99.8271,PASS
+  vector dictionary28 block=512 -> 0.026637,96.0372,PASS
+  vector dictionary28 block=1024 -> 0.036861,69.3994,PASS
+  ell dictionary28 block=32 -> 0.019944,1214.3834,PASS
+  ell dictionary28 block=64 -> 0.018593,1302.6137,PASS
+  ell dictionary28 block=128 -> 0.018644,1299.0472,PASS
+  ell dictionary28 block=256 -> 0.018348,1320.0335,PASS
+  ell dictionary28 block=512 -> 0.018488,1310.0221,PASS
+  ell dictionary28 block=1024 -> 0.019975,1212.5149,PASS
+  scalar D6-6 block=32 -> 0.011469,237.7900,PASS
+  scalar D6-6 block=64 -> 0.009555,285.4261,PASS
+  scalar D6-6 block=128 -> 0.009322,292.5446,PASS
+  scalar D6-6 block=256 -> 0.009317,292.6964,PASS
+  scalar D6-6 block=512 -> 0.009187,296.8581,PASS
+  scalar D6-6 block=1024 -> 0.010054,271.2581,PASS
+  vector D6-6 block=32 -> 0.107139,25.4545,PASS
+  vector D6-6 block=64 -> 0.055159,49.4424,PASS
+  vector D6-6 block=128 -> 0.042030,64.8858,PASS
+  vector D6-6 block=256 -> 0.043335,62.9326,PASS
+  vector D6-6 block=512 -> 0.046675,58.4290,PASS
+  vector D6-6 block=1024 -> 0.068209,39.9826,PASS
+  ell D6-6 block=32 -> 0.013301,688.9451,PASS
+  ell D6-6 block=64 -> 0.011790,777.2768,PASS
+  ell D6-6 block=128 -> 0.011918,768.8913,PASS
+  ell D6-6 block=256 -> 0.011440,801.0541,PASS
+  ell D6-6 block=512 -> 0.011576,791.6051,PASS
+  ell D6-6 block=1024 -> 0.012269,746.8757,PASS
+  scalar bfly block=32 -> 0.009334,294.8783,PASS
+  scalar bfly block=64 -> 0.008892,309.5441,PASS
+  scalar bfly block=128 -> 0.009071,303.4246,PASS
+  scalar bfly block=256 -> 0.008949,307.5831,PASS
+  scalar bfly block=512 -> 0.009161,300.4747,PASS
+  scalar bfly block=1024 -> 0.009812,280.5269,PASS
+  vector bfly block=32 -> 0.065697,41.8969,PASS
+  vector bfly block=64 -> 0.027011,101.9016,PASS
+  vector bfly block=128 -> 0.024628,111.7619,PASS
+  vector bfly block=256 -> 0.025008,110.0671,PASS
+  vector bfly block=512 -> 0.025992,105.8977,PASS
+  vector bfly block=1024 -> 0.039099,70.3986,PASS
+  ell bfly block=32 -> 0.008957,285.3552,PASS
+  ell bfly block=64 -> 0.008633,296.0731,PASS
+  ell bfly block=128 -> 0.008589,297.5664,PASS
+  ell bfly block=256 -> 0.008991,284.2876,PASS
+  ell bfly block=512 -> 0.008961,285.2320,PASS
+  ell bfly block=1024 -> 0.009589,266.5552,PASS
+  scalar roadNet-CA block=32 -> 0.264432,310.7374,PASS
+  scalar roadNet-CA block=64 -> 0.261578,314.1278,PASS
+  scalar roadNet-CA block=128 -> 0.261485,314.2395,PASS
+  scalar roadNet-CA block=256 -> 0.261539,314.1747,PASS
+  scalar roadNet-CA block=512 -> 0.262645,312.8508,PASS
+  scalar roadNet-CA block=1024 -> 0.269367,305.0442,PASS
+  vector roadNet-CA block=32 -> 2.230775,36.8342,PASS
+  vector roadNet-CA block=64 -> 1.178087,69.7477,PASS
+  vector roadNet-CA block=128 -> 1.171745,70.1252,PASS
+  vector roadNet-CA block=256 -> 1.204462,68.2204,PASS
+  vector roadNet-CA block=512 -> 1.268352,64.7839,PASS
+  vector roadNet-CA block=1024 -> 1.919936,42.7977,PASS
+  ell roadNet-CA block=32 -> 0.769387,379.1974,PASS
+  ell roadNet-CA block=64 -> 0.772229,377.8019,PASS
+  ell roadNet-CA block=128 -> 0.771792,378.0158,PASS
+  ell roadNet-CA block=256 -> 0.771794,378.0148,PASS
+  ell roadNet-CA block=512 -> 0.771555,378.1317,PASS
+  ell roadNet-CA block=1024 -> 0.770189,378.8024,PASS
+  scalar pkustk14 block=32 -> 0.850921,210.6583,PASS
+  scalar pkustk14 block=64 -> 0.892578,200.8267,PASS
+  scalar pkustk14 block=128 -> 0.890874,201.2107,PASS
+  scalar pkustk14 block=256 -> 0.928186,193.1224,PASS
+  scalar pkustk14 block=512 -> 0.988678,181.3062,PASS
+  scalar pkustk14 block=1024 -> 1.052370,170.3331,PASS
+  vector pkustk14 block=32 -> 0.457947,391.4281,PASS
+  vector pkustk14 block=64 -> 0.451213,397.2704,PASS
+  vector pkustk14 block=128 -> 0.451187,397.2927,PASS
+  vector pkustk14 block=256 -> 0.451219,397.2644,PASS
+  vector pkustk14 block=512 -> 0.451001,397.4570,PASS
+  vector pkustk14 block=1024 -> 0.463959,386.3561,PASS
+  ell pkustk14 block=32 -> 1.610404,377.3611,PASS
+  ell pkustk14 block=64 -> 1.714660,354.4165,PASS
+  ell pkustk14 block=128 -> 1.704023,356.6290,PASS
+  ell pkustk14 block=256 -> 1.670328,363.8231,PASS
+  ell pkustk14 block=512 -> 1.620356,375.0435,PASS
+  ell pkustk14 block=1024 -> 1.560620,389.3990,PASS
+  scalar Ga3As3H12 block=32 -> 0.400275,180.2315,PASS
+  scalar Ga3As3H12 block=64 -> 0.408697,176.5175,PASS
+  scalar Ga3As3H12 block=128 -> 0.426151,169.2878,PASS
+  scalar Ga3As3H12 block=256 -> 0.425308,169.6235,PASS
+  scalar Ga3As3H12 block=512 -> 0.434093,166.1907,PASS
+  scalar Ga3As3H12 block=1024 -> 0.445111,162.0766,PASS
+  vector Ga3As3H12 block=32 -> 0.192316,375.1237,PASS
+  vector Ga3As3H12 block=64 -> 0.187603,384.5475,PASS
+  vector Ga3As3H12 block=128 -> 0.187579,384.5954,PASS
+  vector Ga3As3H12 block=256 -> 0.187679,384.3914,PASS
+  vector Ga3As3H12 block=512 -> 0.188358,383.0057,PASS
+  vector Ga3As3H12 block=1024 -> 0.193071,373.6561,PASS
+  ell Ga3As3H12 block=32 -> 3.192137,374.1514,PASS
+  ell Ga3As3H12 block=64 -> 3.366301,354.7937,PASS
+  ell Ga3As3H12 block=128 -> 3.351166,356.3961,PASS
+  ell Ga3As3H12 block=256 -> 3.315195,360.2631,PASS
+  ell Ga3As3H12 block=512 -> 3.280618,364.0601,PASS
+  ell Ga3As3H12 block=1024 -> 3.225037,370.3345,PASS
+
+=== 19:40:13 GPU repeats at block 256 (x3) ===
+  scalar dictionary28 block=256 -> 0.011698,218.6839,PASS
+  vector dictionary28 block=256 -> 0.025741,99.3813,PASS
+  ell dictionary28 block=256 -> 0.018384,1317.4647,PASS
+  scalar D6-6 block=256 -> 0.009259,294.5340,PASS
+  vector D6-6 block=256 -> 0.043566,62.5990,PASS
+  ell D6-6 block=256 -> 0.011425,802.0877,PASS
+  scalar bfly block=256 -> 0.008742,314.8615,PASS
+  vector bfly block=256 -> 0.025234,109.0781,PASS
+  ell bfly block=256 -> 0.008913,286.7483,PASS
+  scalar roadNet-CA block=256 -> 0.261872,313.7748,PASS
+  vector roadNet-CA block=256 -> 1.206547,68.1025,PASS
+  ell roadNet-CA block=256 -> 0.771764,378.0297,PASS
+  scalar pkustk14 block=256 -> 0.928279,193.1029,PASS
+  vector pkustk14 block=256 -> 0.451129,397.3440,PASS
+  ell pkustk14 block=256 -> 1.669753,363.9484,PASS
+  scalar Ga3As3H12 block=256 -> 0.426157,169.2855,PASS
+  vector Ga3As3H12 block=256 -> 0.187652,384.4474,PASS
+  ell Ga3As3H12 block=256 -> 3.314851,360.3005,PASS
+  scalar dictionary28 block=256 -> 0.011552,221.4517,PASS
+  vector dictionary28 block=256 -> 0.027376,93.4429,PASS
+  ell dictionary28 block=256 -> 0.018448,1312.8800,PASS
+  scalar D6-6 block=256 -> 0.009231,295.4255,PASS
+  vector D6-6 block=256 -> 0.046735,58.3544,PASS
+  ell D6-6 block=256 -> 0.011511,796.1144,PASS
+  scalar bfly block=256 -> 0.008683,317.0064,PASS
+  vector bfly block=256 -> 0.025296,108.8138,PASS
+  ell bfly block=256 -> 0.008691,294.0742,PASS
+  scalar roadNet-CA block=256 -> 0.261915,313.7232,PASS
+  vector roadNet-CA block=256 -> 1.205955,68.1359,PASS
+  ell roadNet-CA block=256 -> 0.771872,377.9767,PASS
+  scalar pkustk14 block=256 -> 0.928553,193.0460,PASS
+  vector pkustk14 block=256 -> 0.451304,397.1898,PASS
+  ell pkustk14 block=256 -> 1.669742,363.9508,PASS
+  scalar Ga3As3H12 block=256 -> 0.426009,169.3443,PASS
+  vector Ga3As3H12 block=256 -> 0.187642,384.4660,PASS
+  ell Ga3As3H12 block=256 -> 3.314850,360.3005,PASS
+  scalar dictionary28 block=256 -> 0.011648,219.6211,PASS
+  vector dictionary28 block=256 -> 0.025728,99.4296,PASS
+  ell dictionary28 block=256 -> 0.018394,1316.7064,PASS
+  scalar D6-6 block=256 -> 0.009232,295.3909,PASS
+  vector D6-6 block=256 -> 0.043516,62.6712,PASS
+  ell D6-6 block=256 -> 0.011427,801.9180,PASS
+  scalar bfly block=256 -> 0.008808,312.4958,PASS
+  vector bfly block=256 -> 0.025214,109.1676,PASS
+  ell bfly block=256 -> 0.008611,296.8027,PASS
+  scalar roadNet-CA block=256 -> 0.262066,313.5427,PASS
+  vector roadNet-CA block=256 -> 1.206398,68.1109,PASS
+  ell roadNet-CA block=256 -> 0.771688,378.0670,PASS
+  scalar pkustk14 block=256 -> 0.928165,193.1268,PASS
+  vector pkustk14 block=256 -> 0.451070,397.3961,PASS
+  ell pkustk14 block=256 -> 1.669980,363.8989,PASS
+  scalar Ga3As3H12 block=256 -> 0.425937,169.3729,PASS
+  vector Ga3As3H12 block=256 -> 0.187631,384.4889,PASS
+  ell Ga3As3H12 block=256 -> 3.314648,360.3225,PASS
+
+=== 19:42:32 CPU baselines ===
+  dictionary28,csr_seq,1,0.5809,0.61,4.4
+  dictionary28,omp_csr,1,0.5872,0.61,4.4
+  dictionary28,omp_csr,16,0.0339,10.51,75.5
+  dictionary28,omp_csr,32,0.0354,10.05,72.2
+  D6-6,csr_seq,1,0.4996,0.59,5.5
+  D6-6,omp_csr,1,0.4813,0.61,5.7
+  D6-6,omp_csr,16,0.0432,6.80,63.2
+  D6-6,omp_csr,32,0.0397,7.39,68.6
+  bfly,csr_seq,1,0.2031,1.94,13.6
+  bfly,omp_csr,1,0.2042,1.93,13.5
+  bfly,omp_csr,16,0.0257,15.31,107.2
+  bfly,omp_csr,32,0.0318,12.35,86.4
+  roadNet-CA,csr_seq,1,18.0106,0.61,4.6
+  roadNet-CA,omp_csr,1,18.9870,0.58,4.3
+  roadNet-CA,omp_csr,16,0.9437,11.73,87.1
+  roadNet-CA,omp_csr,32,0.6388,17.32,128.6
+  pkustk14,csr_seq,1,12.4465,2.38,14.4
+  pkustk14,omp_csr,1,12.2913,2.41,14.6
+  pkustk14,omp_csr,16,1.1320,26.21,158.4
+  pkustk14,omp_csr,32,0.8986,33.02,199.5
+  Ga3As3H12,csr_seq,1,5.3789,2.22,13.4
+  Ga3As3H12,omp_csr,1,5.4081,2.21,13.3
+  Ga3As3H12,omp_csr,16,0.5651,21.13,127.7
+  Ga3As3H12,omp_csr,32,0.3488,34.24,206.8
+
+=== 19:43:22 Nsight Compute counters ===
+  ncu scalar dictionary28 block=256
+  ncu vector dictionary28 block=256
+  ncu ell dictionary28 block=256
+  ncu scalar D6-6 block=256
+  ncu vector D6-6 block=256
+  ncu ell D6-6 block=256
+  ncu scalar bfly block=256
+  ncu vector bfly block=256
+  ncu ell bfly block=256
+  ncu scalar roadNet-CA block=256
+  ncu vector roadNet-CA block=256
+  ncu ell roadNet-CA block=256
+  ncu scalar pkustk14 block=256
+  ncu vector pkustk14 block=256
+  ncu ell pkustk14 block=256
+  ncu scalar Ga3As3H12 block=256
+  ncu vector Ga3As3H12 block=256
+  ncu ell Ga3As3H12 block=256
+  ncu scalar roadNet-CA block=32
+  ncu scalar roadNet-CA block=64
+  ncu scalar roadNet-CA block=128
+  ncu scalar roadNet-CA block=512
+  ncu scalar roadNet-CA block=1024
+  ncu vector roadNet-CA block=32
+  ncu vector roadNet-CA block=64
+  ncu vector roadNet-CA block=128
+  ncu vector roadNet-CA block=512
+  ncu vector roadNet-CA block=1024
+  ncu ell roadNet-CA block=32
+  ncu ell roadNet-CA block=64
+  ncu ell roadNet-CA block=128
+  ncu ell roadNet-CA block=512
+  ncu ell roadNet-CA block=1024
+  ncu scalar pkustk14 block=32
+  ncu scalar pkustk14 block=64
+  ncu scalar pkustk14 block=128
+  ncu scalar pkustk14 block=512
+  ncu scalar pkustk14 block=1024
+  ncu vector pkustk14 block=32
+  ncu vector pkustk14 block=64
+  ncu vector pkustk14 block=128
+  ncu vector pkustk14 block=512
+  ncu vector pkustk14 block=1024
+  ncu ell pkustk14 block=32
+  ncu ell pkustk14 block=64
+  ncu ell pkustk14 block=128
+  ncu ell pkustk14 block=512
+  ncu ell pkustk14 block=1024
+
+=== 19:45:49 done -> results/full ===
+total 208
+drwxr-xr-x 3 hpuvvad ncsu    183 Oct 27 19:43 .
+drwxr-xr-x 3 hpuvvad ncsu     26 Oct 27 19:34 ..
+-rw-r--r-- 1 hpuvvad ncsu    146 Oct 27 19:35 bandwidth.csv
+-rw-r--r-- 1 hpuvvad ncsu    923 Oct 27 19:43 cpu.csv
+-rw-r--r-- 1 hpuvvad ncsu   3774 Oct 27 19:35 env.txt
+-rw-r--r-- 1 hpuvvad ncsu   7843 Oct 27 19:42 gpu_repeat.csv
+-rw-r--r-- 1 hpuvvad ncsu  15293 Oct 27 19:40 gpu_sweep.csv
+drwxr-xr-x 2 hpuvvad ncsu   4096 Oct 27 19:45 logs
+-rw-r--r-- 1 hpuvvad ncsu 166923 Oct 27 19:45 ncu.csv
+-rw-r--r-- 1 hpuvvad ncsu    605 Oct 27 19:35 rowstats.csv

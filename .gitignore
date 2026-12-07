@@ -24,3 +24,11 @@ matrices/
 
 # Spark event logs (~226 MB; summarized in spmv-spark/results/*/shuffle.csv)
 spmv-spark/results/*/event-logs/
+
+# CUDA SpMV build outputs
+spmv-cuda/spmv
+spmv-cuda/spmv_csr
+spmv-cuda/spmv_cuda_scalar
+spmv-cuda/spmv_cuda_vector
+spmv-cuda/spmv_cuda_ell
+spmv-cuda/scripts/bw_test

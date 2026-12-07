@@ -1,0 +1,10 @@
+Reading sparse matrix from file (matrices/bfly.mtx): done
+
+file=matrices/bfly.mtx rows=49152 cols=49152 nonzeros=196608
+threads=8 schedule=static partition=row
+storage: CSR 1.77 MB
+work per thread: max 24576, min 24576, avg 24576 (imbalance 1.00x)
+setup: 0.0015 ms
+correctness: PASS (relative L2 error 0.000e+00, max |diff| 0.000e+00, tolerance 1e-05)
+	Performing 800 iterations
+	benchmarking SpMV:   0.0363 ms ( 10.83 GFLOP/s  75.8 GB/s)

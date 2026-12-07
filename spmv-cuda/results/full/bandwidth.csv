@@ -1,0 +1,5 @@
+test,bytes_per_iter,ms,gbytes
+theoretical_peak,0,0,288.0
+read,1073741824,4.0929,262.3
+copy,2147483648,8.6702,247.7
+triad,3221225472,12.4855,258.0

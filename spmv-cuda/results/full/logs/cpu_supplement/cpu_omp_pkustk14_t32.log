@@ -1,0 +1,10 @@
+Reading sparse matrix from file (matrices/pkustk14.mtx): done
+
+file=matrices/pkustk14.mtx rows=151926 cols=151926 nonzeros=14836504
+threads=32 schedule=static partition=row
+storage: CSR 119.30 MB
+work per thread: max 698680, min 332241, avg 463641 (imbalance 1.51x)
+setup: 0.0164 ms
+correctness: PASS (relative L2 error 0.000e+00, max |diff| 0.000e+00, tolerance 1e-05)
+	Performing 800 iterations
+	benchmarking SpMV:   0.9015 ms ( 32.91 GFLOP/s 198.8 GB/s)

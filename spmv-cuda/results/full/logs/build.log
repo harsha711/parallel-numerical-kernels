@@ -1,0 +1,15 @@
+gcc -o src/spmv.o -c -O3 -std=gnu99 -I./include -Wno-unused-result -Wno-write-strings src/spmv.c
+gcc -o src/mmio.o -c -O3 -std=gnu99 -I./include -Wno-unused-result -Wno-write-strings src/mmio.c
+gcc -O3 -o spmv src/spmv.o src/mmio.o -lm
+gcc -o src/spmv_csr.o -c -O3 -std=gnu99 -I./include -Wno-unused-result -Wno-write-strings src/spmv_csr.c
+gcc -O3 -o spmv_csr src/spmv_csr.o src/mmio.o -lm
+gcc -o src/main_cuda.o -c -O3 -std=gnu99 -I./include -Wno-unused-result -Wno-write-strings src/main_cuda.c
+make: Circular src/spmv-cuda-scalar.cu <- src/spmv-cuda-scalar.cu.o dependency dropped.
+nvcc -o src/spmv-cuda-scalar.cu.o -c -O3 -arch=sm_89 -I./include src/spmv-cuda-scalar.cu
+nvcc -O3 -arch=sm_89 -I./include -o spmv_cuda_scalar src/main_cuda.o src/mmio.o src/spmv-cuda-scalar.cu.o -lm
+make: Circular src/spmv-cuda-vector.cu <- src/spmv-cuda-vector.cu.o dependency dropped.
+nvcc -o src/spmv-cuda-vector.cu.o -c -O3 -arch=sm_89 -I./include src/spmv-cuda-vector.cu
+nvcc -O3 -arch=sm_89 -I./include -o spmv_cuda_vector src/main_cuda.o src/mmio.o src/spmv-cuda-vector.cu.o -lm
+make: Circular src/spmv-cuda-ell.cu <- src/spmv-cuda-ell.cu.o dependency dropped.
+nvcc -o src/spmv-cuda-ell.cu.o -c -O3 -arch=sm_89 -I./include src/spmv-cuda-ell.cu
+nvcc -O3 -arch=sm_89 -I./include -o spmv_cuda_ell src/main_cuda.o src/mmio.o src/spmv-cuda-ell.cu.o -lm

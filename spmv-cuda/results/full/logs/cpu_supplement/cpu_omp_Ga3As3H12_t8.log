@@ -1,0 +1,10 @@
+Reading sparse matrix from file (matrices/Ga3As3H12.mtx): done
+
+file=matrices/Ga3As3H12.mtx rows=61349 cols=61349 nonzeros=5970947
+threads=8 schedule=static partition=row
+storage: CSR 48.01 MB
+work per thread: max 1224095, min 249006, avg 746368 (imbalance 1.64x)
+setup: 0.0057 ms
+correctness: PASS (relative L2 error 0.000e+00, max |diff| 0.000e+00, tolerance 1e-05)
+	Performing 800 iterations
+	benchmarking SpMV:   1.1256 ms ( 10.61 GFLOP/s  64.1 GB/s)

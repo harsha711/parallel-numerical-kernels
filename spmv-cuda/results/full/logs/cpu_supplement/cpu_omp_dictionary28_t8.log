@@ -1,0 +1,10 @@
+Reading sparse matrix from file (matrices/dictionary28.mtx): done
+
+file=matrices/dictionary28.mtx rows=52652 cols=52652 nonzeros=178076
+threads=8 schedule=static partition=row
+storage: CSR 1.64 MB
+work per thread: max 51421, min 6435, avg 22260 (imbalance 2.31x)
+setup: 0.0020 ms
+correctness: PASS (relative L2 error 0.000e+00, max |diff| 0.000e+00, tolerance 1e-05)
+	Performing 800 iterations
+	benchmarking SpMV:   0.0949 ms (  3.75 GFLOP/s  26.9 GB/s)
